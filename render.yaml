@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tds-stats-api
+    runtime: python
+    startCommand: "uv run uvicorn src.main:app --host 0.0.0.0 --port 8000"
+    buildCommand: "uv sync"
+    pythonVersion: 3.11
