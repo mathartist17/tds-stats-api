@@ -32,12 +32,23 @@ async def add_request_id_and_timing(request: Request, call_next):
 
     return response
 
+@app.options("/stats")
+async def options_stats():
+    return {}
+
 @app.get("/stats")
-async def get_stats(values: str):
+async def get_stats(values: str = None):
     """
     Example: GET /stats?value=1,2,3,4,5
     Returns: {"email": "...", "count": 5, "sum": 15, "min": 1, "max": 5, "mean": 3.0}
     """
+
+    if not values:
+        return JSONResponse(
+            status_code = 400,
+            content = {"error": "Missing 'values' query parameter"}
+        )
+
     try:
         numbers = [int(x.strip()) for x in values.split(",")]
 
