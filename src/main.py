@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 import uuid
 import time
 from statistics import mean
@@ -9,7 +9,7 @@ app = FastAPI()
 
 MY_EMAIL = "25f1002053@ds.study.iitm.ac.in"
 
-ALLOWED_ORIGIN = "https://dash-18out.example.com"
+ALLOWED_ORIGIN = "https://dash-18auot.example.com"
 
 app.add_middleware(
     CORSMiddleware,
@@ -32,9 +32,25 @@ async def add_request_id_and_timing(request: Request, call_next):
 
     return response
 
-@app.options("/stats")
-async def options_stats():
-    return {}
+# @app.options("/stats")
+# async def options_stats(request: Request):
+#     origin = request.headers.get("origin")
+#     print(f"DEBUG: Received origin: '{origin}'")
+#     print(f"DEBUG: Allowed origin: '{ALLOWED_ORIGIN}'")
+#     print(f"DEBUG: Match? {origin.lower() == ALLOWED_ORIGIN.lower()}")
+
+#     if origin == ALLOWED_ORIGIN:
+#         return Response(
+#             status_code = 200,
+#             headers = {
+#                 "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+#                 "Access-Control-Allow-Credentials": "true",
+#                 "Access-Control-Allow-Methods": "GET, OPTIONS",
+#                 "Access-Control-Allow-Headers": "*"
+#             }
+#         )
+#     else:
+#         return Response(status_code=200)
 
 @app.get("/stats")
 async def get_stats(values: str = None):
